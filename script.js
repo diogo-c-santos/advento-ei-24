@@ -1163,12 +1163,8 @@ function initDedicatorias(snowEngine) {
 
     list.forEach((note, idx) => {
       const card = document.createElement('article');
-      card.className = 'note-card is-sealed';
+      card.className = 'note-card is-revealed';
       card.style.setProperty('--note-tilt', `${tilts[idx % tilts.length]}deg`);
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-expanded', 'false');
-      card.setAttribute('aria-label', `Abrir mensagem de ${note.nome || 'Aluvião de EI'}`);
 
       const pinColor = pinColors.includes(note.pin) ? note.pin : pinColors[idx % pinColors.length];
       const pin = document.createElement('span');
@@ -1199,15 +1195,6 @@ function initDedicatorias(snowEngine) {
         top.appendChild(rem);
       }
 
-      // Estado fechado ("clicar para ver")
-      const cover = document.createElement('div');
-      cover.className = 'note-cover';
-      cover.innerHTML = `
-        <span class="note-cover-seal" aria-hidden="true">✦</span>
-        <span class="note-cover-label">Clica para ver a mensagem</span>
-      `;
-
-      // Conteúdo revelado ao clicar
       const msg = document.createElement('p');
       msg.className = 'note-message';
       msg.textContent = `“${note.mensagem}”`;
@@ -1224,40 +1211,10 @@ function initDedicatorias(snowEngine) {
         localPill.className = 'note-local-pill';
         localPill.textContent = 'Local';
         footer.appendChild(localPill);
-      } else {
-        const hint = document.createElement('span');
-        hint.className = 'note-toggle-hint';
-        hint.textContent = 'Abrir';
-        footer.appendChild(hint);
       }
-
-      function toggleNote() {
-        const opening = card.classList.contains('is-sealed');
-        card.classList.toggle('is-sealed', !opening);
-        card.classList.toggle('is-revealed', opening);
-        card.setAttribute('aria-expanded', String(opening));
-        const hintEl = footer.querySelector('.note-toggle-hint');
-        if (hintEl) hintEl.textContent = opening ? 'Fechar' : 'Abrir';
-        if (opening) {
-          const rect = card.getBoundingClientRect();
-          snowEngine.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, 'sparkle');
-        }
-      }
-
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('.note-remove-btn')) return;
-        toggleNote();
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleNote();
-        }
-      });
 
       card.appendChild(pin);
       card.appendChild(top);
-      card.appendChild(cover);
       card.appendChild(msg);
       card.appendChild(footer);
       grid.appendChild(card);
