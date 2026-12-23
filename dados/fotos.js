@@ -44,6 +44,22 @@ window.FAINA_FOTOS = [
     autor: 'Aluviões',
     tilt: 1.1,
   },
+  {
+    src: 'fotos/garfield.jpg',
+    legenda: 'A malta reunida (com o Garfield)', // <-- Rever/editar legenda
+    categoria: 'outros',
+    data: 'Aveiro',
+    autor: 'Aluviões',
+    tilt: -0.8,
+  },
+  {
+    src: 'fotos/jantar1.jpg',
+    legenda: 'Jantar com os Aluviões', // <-- Rever/editar legenda
+    categoria: 'jantares',
+    data: 'Jantar · Aveiro',
+    autor: 'Aluviões',
+    tilt: 1.0,
+  },
 
   /* Exemplos para quando a malta quiser adicionar mais fotos (basta descomentar):
   {
