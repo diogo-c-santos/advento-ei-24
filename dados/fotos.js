@@ -14,7 +14,7 @@
 window.FAINA_FOTOS = [
   {
     src: '1.jpeg',
-    legenda: 'Pelas ruas de Aveiro com a bandeira de EI', // <-- Rever/editar legenda
+    legenda: 'Pronto para a faina!',
     categoria: 'faina',
     data: 'Faina · Aveiro',
     autor: 'Aluviões',
@@ -22,7 +22,7 @@ window.FAINA_FOTOS = [
   },
   {
     src: '2.jpeg',
-    legenda: 'Noite no campus da Universidade de Aveiro', // <-- Rever/editar legenda
+    legenda: 'Grito Académico',
     categoria: 'faina',
     data: 'UA · Aveiro',
     autor: 'Aluviões',
@@ -30,7 +30,7 @@ window.FAINA_FOTOS = [
   },
   {
     src: '3.jpeg',
-    legenda: 'Fim de tarde de Faina', // <-- Rever/editar legenda
+    legenda: 'Faina sujaaaaaa',
     categoria: 'faina',
     data: 'Campus da UA',
     autor: 'Aluviões',
@@ -38,7 +38,7 @@ window.FAINA_FOTOS = [
   },
   {
     src: '4.jpeg',
-    legenda: 'Espírito de Faina ao pôr do sol', // <-- Rever/editar legenda
+    legenda: 'Mais faina sujaaaaaa',
     categoria: 'faina',
     data: 'Aluviões · EI',
     autor: 'Aluviões',
@@ -46,15 +46,15 @@ window.FAINA_FOTOS = [
   },
   {
     src: 'fotos/garfield.jpg',
-    legenda: 'A malta reunida (com o Garfield)', // <-- Rever/editar legenda
-    categoria: 'outros',
-    data: 'Aveiro',
+    legenda: 'Depois do 1º jantar de matrícula 🧡💚',
+    categoria: 'jantares',
+    data: 'Jantar · Aveiro',
     autor: 'Aluviões',
     tilt: -0.8,
   },
   {
     src: 'fotos/jantar1.jpg',
-    legenda: 'Jantar com os Aluviões', // <-- Rever/editar legenda
+    legenda: '1º jantar de Matrícula 🧡💚',
     categoria: 'jantares',
     data: 'Jantar · Aveiro',
     autor: 'Aluviões',
