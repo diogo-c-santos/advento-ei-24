@@ -32,12 +32,11 @@ window.FAINA_CONFIG = {
      -------------------------------------------------------------------------- */
   carta: {
     data: 'Aveiro, 24 de Dezembro',
-    saudacao: 'Querida Comissão de Faina,',
+    saudacao: 'Queridíssima Comissão de Faina,',
     paragrafos: [
-      'Chegámos ao Dia 24 e queríamos fazer-vos algo diferente: um cantinho nosso, construído em conjunto por todos os vossos aluviões, para vos agradecer de verdade por tudo o que fizeram por nós neste semestre em Aveiro.',
-      'Obrigado por nos receberem desde o primeiro dia, por toda a paciência, pelas noites frias no campus que acabavam sempre em risos, pelos jantares, pelos momentos de Faina e por estarem sempre presentes quando precisávamos de ajuda ou de uma boa gargalhada.',
-      'Entrar em Engenharia Informática numa cidade nova podia ter sido intimidante, mas vocês transformaram tudo numa família. Cada foto, cada história e cada pequena nota neste site é um bocadinho do carinho que guardamos por vocês.',
-      'Que este Natal vos traga descanso merecido, mesa cheia, bons momentos com quem mais gostam e um novo ano cheio de conquistas. E ah... se descerem até ao fim da página, deixámos lá uma última surpresa feita a pensar em vocês!',
+      'Os vossos queridos aluviões reuniram-se com todo o entusiasmo e carinho para vos deixar a última prenda desta nossa sequência especial de Natal. Preparámos desde um mural repleto de fotografias que recordam os nossos melhores momentos até uma surpresa que vale mesmo muito a pena espreitar com atenção.',
+      'Aproveitamos para vos agradecer, do fundo do coração, por tudo o que nos proporcionaram e ensinaram nesta primeira metade do nosso percurso. Obrigado pela paciência, pela dedicação e por todas as fainas incríveis em que já tivemos o privilégio de participar ao vosso lado.',
+      'Desejamos a todos um excelente e Feliz Natal, com a certeza de que ainda temos muito para viver e partilhar juntos no que aí vem!',
     ],
     fecho: 'Com todo o carinho,',
     assinatura: 'Os vossos Aluviões de EI',
