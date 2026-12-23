@@ -39,6 +39,18 @@ window.FAINA_DEDICATORIAS = [
     mensagem: 'Desejo um Feliz Natal e um próspero Ano Novo a todos os membros da Comissão de Faina!!',
     pin: 'gold',
   },
+  {
+    nome: 'Aluvião Anónimo',
+    etiqueta: 'Para a CF',
+    mensagem: 'Feliz Natal para a melhor CF da UA.\nUm curso, uma família, Informática!',
+    pin: 'pine',
+  },
+  {
+    nome: 'Aluvião Anónimo',
+    etiqueta: 'Para a CF',
+    mensagem: 'Um feliz natal e um bom ano novo, grande abraço',
+    pin: 'red',
+  },
 
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
