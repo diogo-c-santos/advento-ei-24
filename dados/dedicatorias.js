@@ -51,6 +51,12 @@ window.FAINA_DEDICATORIAS = [
     mensagem: 'Um feliz natal e um bom ano novo, grande abraço',
     pin: 'red',
   },
+  {
+    nome: 'Aluvião Bernardo',
+    etiqueta: 'Para a CF',
+    mensagem: 'Obrigado por tudo o que nos ensinaram durante este primeiro semestre!!! :) Feliz Natal à melhor CF que a UA já viu!!!',
+    pin: 'gold',
+  },
 
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
