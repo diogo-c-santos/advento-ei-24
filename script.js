@@ -27,9 +27,18 @@ const DEFAULT_CONFIG = {
   },
 };
 
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 const CONFIG = Object.assign({}, DEFAULT_CONFIG, window.FAINA_CONFIG || {});
-const BASE_FOTOS = Array.isArray(window.FAINA_FOTOS) ? window.FAINA_FOTOS : [];
-const BASE_DEDICATORIAS = Array.isArray(window.FAINA_DEDICATORIAS) ? window.FAINA_DEDICATORIAS : [];
+const BASE_FOTOS = shuffleArray(Array.isArray(window.FAINA_FOTOS) ? window.FAINA_FOTOS : []);
+const BASE_DEDICATORIAS = shuffleArray(Array.isArray(window.FAINA_DEDICATORIAS) ? window.FAINA_DEDICATORIAS : []);
 
 const STORAGE_FOTOS_KEY = 'faina_cf_fotos_locais_v1';
 const STORAGE_NOTES_KEY = 'faina_cf_dedicatorias_locais_v1';
@@ -1220,10 +1229,12 @@ function initDedicatorias(snowEngine) {
     });
   }
 
-  openBtn.addEventListener('click', () => {
-    resultBox.hidden = true;
-    openModalFn('add-note-modal');
-  });
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      resultBox.hidden = true;
+      openModalFn('add-note-modal');
+    });
+  }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();

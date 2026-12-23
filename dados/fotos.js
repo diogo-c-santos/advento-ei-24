@@ -38,7 +38,7 @@ window.FAINA_FOTOS = [
   },
   {
     src: '4.jpeg',
-    legenda: 'Mais faina sujaaaaaa',
+    legenda: 'Faina sujaaaaaa 💚',
     categoria: 'faina',
     data: 'Aluviões · EI',
     autor: 'Aluviões',
@@ -87,7 +87,7 @@ window.FAINA_FOTOS = [
   },
   {
     src: 'fotos/sempre-juntos.jpg',
-    legenda: 'Mais uma vez, sempre juntos',
+    legenda: 'Sempre juntos!',
     categoria: 'outros',
     data: 'Aveiro',
     autor: 'Aluviões',
