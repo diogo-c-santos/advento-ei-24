@@ -14,6 +14,19 @@ window.FAINA_DEDICATORIAS = [
       'Desejo à nossa honrada e estimada comissão de faina um ótimo Natal. Obrigado por este primeiro semestre!!!\nCumprimentos',
     pin: 'red',
   },
+  {
+    nome: 'Aluvião Alexandre',
+    etiqueta: 'Para a CF',
+    mensagem:
+      'Desejo à mui nobre comissão de faina um excelente natal, tal como as suas fainas foram.\nSaudações académicas,',
+    pin: 'gold',
+  },
+  {
+    nome: 'Aluvião Ana',
+    etiqueta: 'Para a CF',
+    mensagem: 'Obrigada por tudo CF!! Feliz Natal!!',
+    pin: 'pine',
+  },
 
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
