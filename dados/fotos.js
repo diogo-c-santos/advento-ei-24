@@ -71,7 +71,7 @@ window.FAINA_FOTOS = [
   },
   {
     src: 'fotos/faina-campus.jpg',
-    legenda: 'Mais um dia de Faina em Aveiro',
+    legenda: 'Éramos tão inocentes...',
     categoria: 'faina',
     data: 'Faina · Aveiro',
     autor: 'Aluviões',

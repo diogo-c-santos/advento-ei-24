@@ -809,15 +809,13 @@ function initGalleryAndUpload(snowEngine) {
 
     const meta = document.createElement('p');
     meta.className = 'polaroid-meta-line';
-    const parts = [];
-    if (foto.data) parts.push(`<span>${foto.data}</span>`);
-    else if (foto.categoria && CATEGORY_LABELS[foto.categoria]) parts.push(`<span>${CATEGORY_LABELS[foto.categoria]}</span>`);
-    if (foto.autor) parts.push(`<span class="polaroid-author">· por ${foto.autor}</span>`);
-    meta.innerHTML = parts.join(' ');
+    if (foto.autor) {
+      meta.innerHTML = `<span class="polaroid-author">por ${foto.autor}</span>`;
+    }
 
     figure.appendChild(photoWrap);
     figure.appendChild(caption);
-    if (parts.length > 0) figure.appendChild(meta);
+    if (foto.autor) figure.appendChild(meta);
 
     let downX = 0;
     figure.addEventListener('pointerdown', (e) => { downX = e.clientX; });
@@ -992,8 +990,8 @@ function initGalleryAndUpload(snowEngine) {
     lightboxImg.src = foto.src;
     lightboxImg.alt = foto.legenda;
     lightboxCaption.textContent = foto.legenda;
-    lightboxDate.textContent = foto.data || CATEGORY_LABELS[foto.categoria] || '';
-    lightboxAuthor.textContent = foto.autor ? `Por ${foto.autor}` : '';
+    lightboxDate.textContent = '';
+    lightboxAuthor.textContent = foto.autor ? `por ${foto.autor}` : '';
     lightboxCounter.textContent = `${currentIndex + 1} / ${list.length}`;
   }
 
