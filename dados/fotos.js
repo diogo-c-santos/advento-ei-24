@@ -69,6 +69,30 @@ window.FAINA_FOTOS = [
     tilt: -1.0,
     posicao: 'center 72%', // Enquadramento focado nos aluviões (foto vertical)
   },
+  {
+    src: 'fotos/faina-campus.jpg',
+    legenda: 'Mais um dia de Faina em Aveiro',
+    categoria: 'faina',
+    data: 'Faina · Aveiro',
+    autor: 'Aluviões',
+    tilt: 0.9,
+  },
+  {
+    src: 'fotos/jantar-nei.jpg',
+    legenda: 'Sempre juntos, até em jantares do NEI (🚨ALERTA INTRUSO🚨)',
+    categoria: 'jantares',
+    data: 'Jantar · Aveiro',
+    autor: 'Aluviões',
+    tilt: -1.1,
+  },
+  {
+    src: 'fotos/sempre-juntos.jpg',
+    legenda: 'Mais uma vez, sempre juntos',
+    categoria: 'outros',
+    data: 'Aveiro',
+    autor: 'Aluviões',
+    tilt: 1.0,
+  },
 
   /* Exemplos para quando a malta quiser adicionar mais fotos (basta descomentar):
   {

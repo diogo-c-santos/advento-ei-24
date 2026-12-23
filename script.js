@@ -697,7 +697,6 @@ function initGalleryAndUpload(snowEngine) {
   const slideshowToggleBtn = document.getElementById('slideshow-toggle-btn');
   const slideshowIcon = document.getElementById('slideshow-icon');
   const slideshowLabel = document.getElementById('slideshow-label');
-  const filtersWrap = document.getElementById('category-filters');
 
   // Lightbox
   const lightbox = document.getElementById('lightbox');
@@ -746,13 +745,7 @@ function initGalleryAndUpload(snowEngine) {
   }
 
   function updateCategoryCounts() {
-    const list = allFotos();
-    filtersWrap.querySelectorAll('.cat-pill').forEach((btn) => {
-      const cat = btn.dataset.category;
-      const count = cat === 'todas' ? list.length : list.filter((f) => (f.categoria || 'faina') === cat).length;
-      btn.textContent = `${CATEGORY_LABELS[cat]} (${count})`;
-      btn.classList.toggle('is-active', cat === activeCategory);
-    });
+    // Filtros removidos — todas as fotos aparecem sempre no mural
   }
 
   function removeLocalFoto(localId) {
@@ -939,14 +932,6 @@ function initGalleryAndUpload(snowEngine) {
 
   viewWallBtn.addEventListener('click', () => setWallMode(true));
   viewCarouselBtn.addEventListener('click', () => setWallMode(false));
-
-  filtersWrap.querySelectorAll('.cat-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeCategory = btn.dataset.category;
-      currentIndex = 0;
-      renderAll();
-    });
-  });
 
   prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
   nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
