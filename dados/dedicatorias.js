@@ -57,6 +57,13 @@ window.FAINA_DEDICATORIAS = [
     mensagem: 'Obrigado por tudo o que nos ensinaram durante este primeiro semestre!!! :) Feliz Natal à melhor CF que a UA já viu!!!',
     pin: 'gold',
   },
+  {
+    nome: 'Aluvião Leonardo Cruz',
+    etiqueta: 'Para a CF',
+    mensagem:
+      'Boas festas Excelentíssima Comissão de Faina! 🎄\nDesejo um excelente Natal e um ótimo Ano Novo a toda a CF, com muita saúde, descanso merecido e um bom estudo. Quero também deixar um agradecimento especial pela vossa compreensão e apoio nos momentos em que precisei.\nObrigado por toda a dedicação e por nos mostrarem o que é o espírito de EI e fazerem com que o sintamos. Boas Festas!',
+    pin: 'pine',
+  },
 
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
