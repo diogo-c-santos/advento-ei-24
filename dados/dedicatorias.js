@@ -27,6 +27,12 @@ window.FAINA_DEDICATORIAS = [
     mensagem: 'Obrigada por tudo CF!! Feliz Natal!!',
     pin: 'pine',
   },
+  {
+    nome: 'Aluvião Diogo Santos',
+    etiqueta: 'Para a CF',
+    mensagem: 'Desejo um Feliz Natal e um Próspero Ano Novo a toda a nossa Comissão de Faina',
+    pin: 'red',
+  },
 
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
