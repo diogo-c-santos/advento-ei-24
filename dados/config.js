@@ -22,7 +22,7 @@ window.FAINA_CONFIG = {
      -------------------------------------------------------------------------- */
   musica: {
     ficheiro: 'musica-natal.mp3',
-    titulo: 'Música de Natal',
+    titulo: 'As Músicas dos Aluviões (Ao vivo no Grito Académico)',
     volumeInicial: 0.45,
   },
 
