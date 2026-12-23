@@ -363,6 +363,16 @@ function initMusicPlayer() {
 
   if (audio.getAttribute('src') !== musica.ficheiro) audio.setAttribute('src', musica.ficheiro);
   titleEl.textContent = musica.titulo;
+  titleEl.title = musica.titulo;
+  // Ativar scroll contínuo suave apenas se o título for maior que o espaço disponível
+  requestAnimationFrame(() => {
+    const marquee = titleEl.parentElement;
+    if (marquee && titleEl.scrollWidth > marquee.clientWidth + 4) {
+      const safeTitle = musica.titulo.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      titleEl.innerHTML = `<span class="music-title-copy">${safeTitle} ·</span><span class="music-title-copy" aria-hidden="true">${safeTitle} ·</span>`;
+      titleEl.classList.add('is-scrolling');
+    }
+  });
   audio.volume = musica.volumeInicial;
   slider.value = String(musica.volumeInicial);
 
