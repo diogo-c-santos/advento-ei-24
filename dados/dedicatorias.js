@@ -8,10 +8,10 @@
 
 window.FAINA_DEDICATORIAS = [
   {
-    nome: 'Aluviões de EI', // <-- Exemplo editável (substitui ou adiciona mais blocos abaixo)
+    nome: 'Aluvião Martim',
     etiqueta: 'Para a CF',
     mensagem:
-      'Obrigado por terem tornado o nosso primeiro semestre em Aveiro tão leve e cheio de boas histórias. Este espaço é só o início — adicionem aqui as vossas mensagens para a nossa querida CF!',
+      'Desejo à nossa honrada e estimada comissão de faina um ótimo Natal. Obrigado por este primeiro semestre!!!\nCumprimentos',
     pin: 'red',
   },
 

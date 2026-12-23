@@ -1697,6 +1697,7 @@ textarea {
   font-size: 0.98rem;
   line-height: 1.65;
   color: var(--ink);
+  white-space: pre-line;
 }
 
 .note-footer {
