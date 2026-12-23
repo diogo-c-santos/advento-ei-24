@@ -1144,7 +1144,6 @@ function initDedicatorias(snowEngine) {
   const openBtn = document.getElementById('open-add-note-btn');
   const form = document.getElementById('add-note-form');
   const nameInput = document.getElementById('note-name-input');
-  const tagInput = document.getElementById('note-tag-input');
   const messageInput = document.getElementById('note-message-input');
   const resultBox = document.getElementById('note-github-result');
   const snippetCode = document.getElementById('note-snippet-code');
@@ -1228,12 +1227,12 @@ function initDedicatorias(snowEngine) {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const nome = nameInput.value.trim();
-    const etiqueta = tagInput.value.trim() || 'Para a CF';
+    const nome = nameInput.value.trim() || 'Anónimo';
+    const etiqueta = 'Para a CF';
     const mensagem = messageInput.value.trim();
     const pin = pinColors[Math.floor(Math.random() * pinColors.length)];
 
-    if (!nome || !mensagem) return;
+    if (!mensagem) return;
 
     const newNote = { _localId: `note-${Date.now()}`, nome, etiqueta, mensagem, pin };
     localNotes.push(newNote);
