@@ -770,6 +770,7 @@ function initGalleryAndUpload(snowEngine) {
     img.alt = foto.legenda;
     img.loading = idx < 4 ? 'eager' : 'lazy';
     img.draggable = false;
+    if (foto.posicao) img.style.objectPosition = foto.posicao;
     img.addEventListener('error', () => {
       photoWrap.innerHTML = `<div class="polaroid-fallback">Coloca a imagem<br/><strong>${foto.src}</strong><br/>nesta pasta</div>`;
     });

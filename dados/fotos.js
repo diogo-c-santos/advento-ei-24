@@ -60,6 +60,15 @@ window.FAINA_FOTOS = [
     autor: 'Aluviões',
     tilt: 1.0,
   },
+  {
+    src: 'fotos/tux.jpg',
+    legenda: '1º encontro dos aluviões com o Tux',
+    categoria: 'faina',
+    data: 'Faina · Aveiro',
+    autor: 'Aluviões',
+    tilt: -1.0,
+    posicao: 'center 72%', // Enquadramento focado nos aluviões (foto vertical)
+  },
 
   /* Exemplos para quando a malta quiser adicionar mais fotos (basta descomentar):
   {
