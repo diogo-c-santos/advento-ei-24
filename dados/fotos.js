@@ -13,7 +13,7 @@
 
 window.FAINA_FOTOS = [
   {
-    src: '1.jpeg',
+    src: 'fotos/1.jpeg',
     legenda: 'Pronto para a faina!',
     categoria: 'faina',
     data: 'Faina · Aveiro',
@@ -21,7 +21,7 @@ window.FAINA_FOTOS = [
     tilt: -1.1,
   },
   {
-    src: '2.jpeg',
+    src: 'fotos/2.jpeg',
     legenda: 'Grito Académico',
     categoria: 'faina',
     data: 'UA · Aveiro',
@@ -29,7 +29,7 @@ window.FAINA_FOTOS = [
     tilt: 1.2,
   },
   {
-    src: '3.jpeg',
+    src: 'fotos/3.jpeg',
     legenda: 'Faina sujaaaaaa',
     categoria: 'faina',
     data: 'Campus da UA',
@@ -37,7 +37,7 @@ window.FAINA_FOTOS = [
     tilt: -0.9,
   },
   {
-    src: '4.jpeg',
+    src: 'fotos/4.jpeg',
     legenda: 'Faina sujaaaaaa 💚',
     categoria: 'faina',
     data: 'Aluviões · EI',

@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://diogo-c-santos.github.io/advento-ei-24/" />
   <meta property="og:title" content="Para a nossa querida CF" />
   <meta property="og:description" content="A última prenda do advento, feita por todos os vossos aluviões." />
-  <meta property="og:image" content="https://diogo-c-santos.github.io/advento-ei-24/partilha.jpg" />
+  <meta property="og:image" content="https://diogo-c-santos.github.io/advento-ei-24/assets/icons/partilha.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,9 +23,9 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Ícone do separador (pinheiro entre chavetas). O ?v=6 obriga o browser a esquecer o ícone antigo -->
-  <link rel="icon" href="favicon-32.png?v=6" type="image/png" sizes="32x32" />
-  <link rel="icon" href="favicon.png?v=6" type="image/png" sizes="96x96" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6" />
+  <link rel="icon" href="assets/icons/favicon-32.png?v=6" type="image/png" sizes="32x32" />
+  <link rel="icon" href="assets/icons/favicon.png?v=6" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=6" />
 
   <!-- Google Fonts: Great Vibes (títulos/assinaturas), Playfair Display (carta/legendas), Poppins (UI limpa) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,18 +35,18 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
-  <link rel="stylesheet" href="prendas.css?v=2" />
-  <link rel="stylesheet" href="enfeites.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/prendas.css?v=4" />
+  <link rel="stylesheet" href="css/enfeites.css?v=4" />
 
   <!-- Ficheiros de dados separados para ser fácil contribuir no GitHub (sem type="module" para funcionar via file://) -->
-  <script src="dados/config.js?v=2" defer></script>
-  <script src="dados/fotos.js?v=2" defer></script>
-  <script src="dados/dedicatorias.js?v=2" defer></script>
-  <script src="dados/prendas.js?v=2" defer></script>
-  <script src="prendas.js?v=2" defer></script>
-  <script src="script.js?v=3" defer></script>
-  <script src="recado.js?v=2" defer></script>
+  <script src="dados/config.js?v=4" defer></script>
+  <script src="dados/fotos.js?v=4" defer></script>
+  <script src="dados/dedicatorias.js?v=4" defer></script>
+  <script src="dados/prendas.js?v=4" defer></script>
+  <script src="js/prendas.js?v=4" defer></script>
+  <script src="js/script.js?v=4" defer></script>
+  <script src="js/recado.js?v=4" defer></script>
 </head>
 <body class="is-locked">
   <!-- A neve cai por trás dos cartões; os confetis e as faíscas douradas ficam por cima -->
@@ -103,13 +103,13 @@
 
     <!-- Casinhas da Costa Nova (no telemóvel aparece só uma fila, mais pequena) -->
     <picture class="vila vila-esquerda" aria-hidden="true">
-      <source media="(max-width: 640px)" srcset="enfeites/costa-nova-mini.svg" />
-      <img src="enfeites/costa-nova-esquerda.svg" alt="" width="430" height="222" />
+      <source media="(max-width: 640px)" srcset="assets/enfeites/costa-nova-mini.svg" />
+      <img src="assets/enfeites/costa-nova-esquerda.svg" alt="" width="430" height="222" />
     </picture>
     <div class="vila vila-direita" aria-hidden="true">
-      <img src="enfeites/costa-nova-direita.svg" alt="" width="430" height="222" />
+      <img src="assets/enfeites/costa-nova-direita.svg" alt="" width="430" height="222" />
     </div>
-    <div class="vila vila-chao" aria-hidden="true"><img src="enfeites/chao-de-neve.svg" alt="" /></div>
+    <div class="vila vila-chao" aria-hidden="true"><img src="assets/enfeites/chao-de-neve.svg" alt="" /></div>
 
     <div class="gift-stage">
       <p class="gift-eyebrow">Calendário de Advento · Aluviões de EI · Aveiro</p>
@@ -529,12 +529,12 @@
     <div id="vila-fim" class="vila-fim" aria-hidden="true">
       <div class="vila-rua">
         <picture>
-          <source media="(max-width: 640px)" srcset="enfeites/costa-nova-rua-mini.svg" width="430" height="222" />
-          <img src="enfeites/costa-nova-rua.svg" alt="" width="1400" height="222" />
+          <source media="(max-width: 640px)" srcset="assets/enfeites/costa-nova-rua-mini.svg" width="430" height="222" />
+          <img src="assets/enfeites/costa-nova-rua.svg" alt="" width="1400" height="222" />
         </picture>
         <picture class="vila-luzes">
-          <source media="(max-width: 640px)" srcset="enfeites/costa-nova-rua-mini-luzes.svg" width="430" height="222" />
-          <img src="enfeites/costa-nova-rua-luzes.svg" alt="" width="1400" height="222" />
+          <source media="(max-width: 640px)" srcset="assets/enfeites/costa-nova-rua-mini-luzes.svg" width="430" height="222" />
+          <img src="assets/enfeites/costa-nova-rua-luzes.svg" alt="" width="1400" height="222" />
         </picture>
       </div>
     </div>
@@ -810,7 +810,7 @@
        LEITOR DE MÚSICA FIXO
        Coloca o ficheiro "musica-natal.mp3" na mesma pasta do index.html
        ========================================================================= -->
-  <audio id="bg-music" src="musica-natal.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="assets/audio/musica-natal.mp3" loop preload="auto"></audio>
 
   <aside id="music-player" class="music-player" aria-label="Leitor de música de Natal">
     <button

@@ -8,7 +8,7 @@
 
 const DEFAULT_CONFIG = {
   githubRepo: '',
-  musica: { ficheiro: 'musica-natal.mp3', titulo: 'Música de Natal', volumeInicial: 0.45 },
+  musica: { ficheiro: 'assets/audio/musica-natal.mp3', titulo: 'Música de Natal', volumeInicial: 0.45 },
   carta: {
     data: 'Aveiro, 24 de Dezembro',
     saudacao: 'Querida Comissão de Faina,',
@@ -69,7 +69,7 @@ const CATEGORY_LABELS = {
 function criarAutocolante(nome, canto = '') {
   const img = document.createElement('img');
   img.className = `autocolante ${canto}`.trim();
-  img.src = `enfeites/autocolante-${nome}.svg`;
+  img.src = `assets/enfeites/autocolante-${nome}.svg`;
   img.alt = '';
   img.draggable = false;
   return img;

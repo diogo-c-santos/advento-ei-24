@@ -21,7 +21,7 @@ window.FAINA_CONFIG = {
      Coloca o ficheiro MP3 na mesma pasta do index.html com este nome.
      -------------------------------------------------------------------------- */
   musica: {
-    ficheiro: 'musica-natal.mp3',
+    ficheiro: 'assets/audio/musica-natal.mp3',
     titulo: 'As Músicas dos Aluviões (Ao vivo no Grito Académico)',
     volumeInicial: 0.45,
   },

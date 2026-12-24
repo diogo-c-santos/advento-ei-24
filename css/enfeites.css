@@ -142,7 +142,7 @@ body.is-locked .main-content { transition-duration: 0.25s; }
   height: 28px;
   border: solid transparent;
   border-width: 0 40px;
-  border-image: url("enfeites/neve-pousada.svg") 0 40 fill / 0 40px round;
+  border-image: url("../assets/enfeites/neve-pousada.svg") 0 40 fill / 0 40px round;
   pointer-events: none;
 }
 
@@ -242,6 +242,6 @@ body.is-locked .main-content { transition-duration: 0.25s; }
     right: 0;
     bottom: 46px;
     height: 32px;
-    background: url("enfeites/chao-de-neve.svg") 0 0 / 100% 100%;
+    background: url("../assets/enfeites/chao-de-neve.svg") 0 0 / 100% 100%;
   }
 }
