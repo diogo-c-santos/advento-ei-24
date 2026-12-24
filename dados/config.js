@@ -46,13 +46,8 @@ window.FAINA_CONFIG = {
   palavrasLuzinhas: [
     'Feliz Natal',
     'Obrigado CF',
-    'Faina',
-    'Aveiro',
-    'Aluviões',
-    'Patrões',
-    'Amizade',
-    'Jantares',
-    'EI · UA',
+    'Amamos a Faina',
+    'Feito com carinho pelos aluviões',
     'Família',
   ],
 
