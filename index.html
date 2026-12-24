@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="css/styles.css?v=9" />
   <link rel="stylesheet" href="css/prendas.css?v=4" />
   <link rel="stylesheet" href="css/enfeites.css?v=4" />
+  <link rel="stylesheet" href="css/momentos.css?v=1" />
 
   <!-- Ficheiros de dados separados para ser fácil contribuir no GitHub (sem type="module" para funcionar via file://) -->
   <script src="dados/config.js?v=9" defer></script>
@@ -46,6 +47,8 @@
   <script src="dados/prendas.js?v=4" defer></script>
   <script src="js/prendas.js?v=4" defer></script>
   <script src="js/script.js?v=9" defer></script>
+  <script src="dados/momentos.js?v=1" defer></script>
+  <script src="js/momentos.js?v=1" defer></script>
   <script src="js/recado.js?v=4" defer></script>
 </head>
 <body class="is-locked">
@@ -408,6 +411,24 @@
           </div>
 
           <div id="carousel-thumbs" class="carousel-thumbs" role="tablist" aria-label="Escolher fotografia"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transição em ecrã inteiro com as fotos dos aluviões com a CF (fotos e legendas em dados/momentos.js) -->
+    <section id="momentos-section" class="momentos" aria-label="Momentos de alguns de nós com vocês">
+      <div class="momentos-palco">
+        <div class="momentos-onda o1"></div>
+        <div class="momentos-onda o2"></div>
+        <div class="momentos-onda o3">
+          <h2 class="momentos-titulo">
+            <span><i>Momentos</i></span>
+            <span><i>de alguns de nós</i></span>
+            <span class="com-voces"><i>com vocês</i></span>
+          </h2>
+          <div class="momentos-fotos"></div>
+          <div class="momentos-barras" aria-hidden="true"></div>
+          <p class="momentos-fim">Obrigado por cada um deles.</p>
         </div>
       </div>
     </section>
