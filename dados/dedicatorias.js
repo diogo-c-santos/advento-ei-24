@@ -91,6 +91,27 @@ window.FAINA_DEDICATORIAS = [
       'Desejo um Santo e feliz Natal para todos vocês!!! 💕\nAgradeço-vos o vosso acolhimento e a inclusão que tiveram comigo quando vos contactei e ao logo das diversas fainas. Espero que tenhamos muitos mais momentos incríveis juntos. 😘',
     pin: 'pine',
   },
+  {
+    nome: 'Aluvião Guel',
+    etiqueta: 'Para a CF',
+    mensagem:
+      'Obrigado por tudo o que têm feito por nós, espero que se encontrem bem e rodeados por aqueles que mais gostam. Feliz Natal!',
+    pin: 'red',
+  },
+  {
+    nome: 'Aluvião Laura Brito',
+    etiqueta: 'Para a CF',
+    mensagem:
+      'Feliz Natal para a melhor CF da UA! Obrigada por todos os momentos incríveis que a faina nos proporcionou!',
+    pin: 'gold',
+  },
+  {
+    nome: 'Aluvião Diana',
+    etiqueta: 'Para a CF',
+    mensagem:
+      'Feliz Natal, Comissão de Faina! Obrigada por tudo neste semestre e até ao próximo! 🎄',
+    pin: 'pine',
+  },
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
     nome: 'O teu nome',
