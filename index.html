@@ -9,6 +9,24 @@
     content="A última prenda do Calendário de Advento, feita por todos os Aluviões de Engenharia Informática em Aveiro para a nossa querida Comissão de Faina (CF)."
   />
 
+  <!-- Cartão que aparece quando se partilha o link (WhatsApp e afins). Os endereços têm de ser completos -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:url" content="https://diogo-c-santos.github.io/advento-ei-24/" />
+  <meta property="og:title" content="Para a nossa querida CF" />
+  <meta property="og:description" content="A última prenda do advento, feita por todos os vossos aluviões." />
+  <meta property="og:image" content="https://diogo-c-santos.github.io/advento-ei-24/partilha.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Um envelope vermelho com selo dourado, entre casinhas às riscas cobertas de neve" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Ícone do separador (pinheiro entre chavetas). O ?v=6 obriga o browser a esquecer o ícone antigo -->
+  <link rel="icon" href="favicon-32.png?v=6" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.png?v=6" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6" />
+
   <!-- Google Fonts: Great Vibes (títulos/assinaturas), Playfair Display (carta/legendas), Poppins (UI limpa) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,16 +36,22 @@
   />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="prendas.css" />
+  <link rel="stylesheet" href="enfeites.css" />
 
   <!-- Ficheiros de dados separados para ser fácil contribuir no GitHub (sem type="module" para funcionar via file://) -->
   <script src="dados/config.js" defer></script>
   <script src="dados/fotos.js" defer></script>
   <script src="dados/dedicatorias.js" defer></script>
+  <script src="dados/prendas.js" defer></script>
+  <script src="prendas.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="recado.js" defer></script>
 </head>
 <body class="is-locked">
-  <!-- Canvas de neve perolada, confetis e faíscas douradas -->
+  <!-- A neve cai por trás dos cartões; os confetis e as faíscas douradas ficam por cima -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="faiscas-canvas" aria-hidden="true"></canvas>
 
   <!-- Grinalda de luzinhas de Natal interativas no topo -->
   <header class="fairy-lights-wrap" aria-label="Luzinhas de Natal interativas">
@@ -67,7 +91,7 @@
       <circle cx="78" cy="58" r="3.6" fill="#c69135" />
     </svg>
 
-    <svg class="corner-sprig sprig-bl" viewBox="0 0 180 180" aria-hidden="true">
+    <svg class="corner-sprig sprig-tr" viewBox="0 0 180 180" aria-hidden="true">
       <path d="M8,16 Q60,26 112,78" fill="none" stroke="#1f4d3a" stroke-width="3" stroke-linecap="round" />
       <path d="M22,24 L14,48 M36,30 L28,58 M52,38 L46,68 M68,48 L64,78 M86,60 L82,88" stroke="#153528" stroke-width="2.4" stroke-linecap="round" />
       <path d="M24,20 L48,14 M38,28 L66,22 M54,36 L84,32 M70,48 L100,46" stroke="#285f48" stroke-width="2.2" stroke-linecap="round" />
@@ -76,6 +100,16 @@
       <circle cx="46" cy="48" r="4.2" fill="#9f1f2c" />
       <circle cx="78" cy="58" r="3.6" fill="#c69135" />
     </svg>
+
+    <!-- Casinhas da Costa Nova (no telemóvel aparece só uma fila, mais pequena) -->
+    <picture class="vila vila-esquerda" aria-hidden="true">
+      <source media="(max-width: 640px)" srcset="enfeites/costa-nova-mini.svg" />
+      <img src="enfeites/costa-nova-esquerda.svg" alt="" width="430" height="222" />
+    </picture>
+    <div class="vila vila-direita" aria-hidden="true">
+      <img src="enfeites/costa-nova-direita.svg" alt="" width="430" height="222" />
+    </div>
+    <div class="vila vila-chao" aria-hidden="true"><img src="enfeites/chao-de-neve.svg" alt="" /></div>
 
     <div class="gift-stage">
       <p class="gift-eyebrow">Calendário de Advento · Aluviões de EI · Aveiro</p>
@@ -201,6 +235,7 @@
         <div id="letter-card" class="letter-card" role="region" aria-label="Postal de Natal para a CF">
           <!-- Frente fechada compacta -->
           <div class="letter-face letter-front">
+            <span class="neve-pousada" aria-hidden="true"></span>
             <div class="airmail-frame">
               <div class="postcard-inner">
                 <div class="postcard-stamp-group" aria-hidden="true">
@@ -287,7 +322,7 @@
         <div class="section-header">
           <h2 id="galeria-heading" class="section-title">Mural de Fotos</h2>
           <p class="section-desc">
-            Um mural vivo construído por todos nós. Cliquem numa foto para ampliar ou adicionem uma nova memória!
+            Um mural vivo construído por todos nós. Cliquem numa foto para a verem em grande.
           </p>
         </div>
 
@@ -323,7 +358,8 @@
             <span id="slideshow-label">Pausar</span>
           </button>
 
-          <button id="open-add-photo-btn" class="btn-pill btn-small btn-add-gold" type="button">
+          <!-- Só aparece em index.html?editar -->
+          <button id="open-add-photo-btn" class="btn-pill btn-small btn-add-gold" type="button" hidden>
             <span aria-hidden="true">＋</span>
             <span>Adicionar Foto</span>
           </button>
@@ -381,7 +417,8 @@
          Contribuições: dados/dedicatorias.js
          ----------------------------------------------------------------------- -->
     <section id="dedicatorias-section" class="section reveal" aria-labelledby="dedicatorias-heading">
-      <div class="pine-alcove">
+      <div class="pine-alcove com-neve">
+        <span class="neve-pousada" aria-hidden="true"></span>
         <div class="section-header section-header-light">
           <span class="section-eyebrow eyebrow-gold">Mensagens de Natal para a CF</span>
           <h2 id="dedicatorias-heading" class="section-title title-light">Votos dos Aluviões</h2>
@@ -399,6 +436,8 @@
          Link configurável em dados/config.js -> surpresaFinal.linkTransferencia
          ----------------------------------------------------------------------- -->
     <section id="surpresa-section" class="section reveal" aria-labelledby="surpresa-heading">
+      <div class="surprise-moldura com-neve">
+      <span class="neve-pousada" aria-hidden="true"></span>
       <div class="surprise-card">
         <div class="surprise-card-glow" aria-hidden="true"></div>
 
@@ -468,6 +507,13 @@
           </p>
         </div>
       </div>
+      </div>
+    </section>
+
+    <!-- BOTÃO PARA O CALENDÁRIO DE ADVENTO (página #prendas, mais abaixo) -->
+    <section class="todas-prendas reveal">
+      <p class="todas-prendas-texto">E antes desta houve muitas outras. Querem revê-las?</p>
+      <a href="#prendas" class="btn-pill btn-pine">Ver todas as prendas <span aria-hidden="true">→</span></a>
     </section>
 
     <!-- RODAPÉ (sem .reveal para estar sempre 100% nítido) -->
@@ -478,7 +524,96 @@
         ✉ Voltar a fechar a prenda
       </button>
     </footer>
+
+    <!-- COSTA NOVA — onde o moliceiro chega; as janelas acendem-se com initVila(), em script.js -->
+    <div id="vila-fim" class="vila-fim" aria-hidden="true">
+      <div class="vila-rua">
+        <picture>
+          <source media="(max-width: 640px)" srcset="enfeites/costa-nova-rua-mini.svg" width="430" height="222" />
+          <img src="enfeites/costa-nova-rua.svg" alt="" width="1400" height="222" />
+        </picture>
+        <picture class="vila-luzes">
+          <source media="(max-width: 640px)" srcset="enfeites/costa-nova-rua-mini-luzes.svg" width="430" height="222" />
+          <img src="enfeites/costa-nova-rua-luzes.svg" alt="" width="1400" height="222" />
+        </picture>
+      </div>
+    </div>
   </main>
+
+  <!-- =========================================================================
+       PÁGINA "PRENDAS" — CALENDÁRIO DE ADVENTO (abre com #prendas, sem mudar de separador)
+       Conteúdo editável em dados/prendas.js
+       ========================================================================= -->
+  <main id="prendas-page" class="main-content" hidden>
+    <section class="hero-section advento-hero">
+      <div class="hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 180 56" width="180" height="56" fill="none">
+          <line x1="10" y1="26" x2="62" y2="26" stroke="#c69135" stroke-width="1" stroke-opacity="0.65" />
+          <line x1="118" y1="26" x2="170" y2="26" stroke="#c69135" stroke-width="1" stroke-opacity="0.65" />
+          <circle cx="62" cy="26" r="2.2" fill="#9f1f2c" />
+          <circle cx="118" cy="26" r="2.2" fill="#9f1f2c" />
+          <path d="M90 6 L94 19.5 L108 24 L94 28.5 L90 42 L86 28.5 L72 24 L86 19.5 Z" fill="#c69135" />
+          <circle cx="90" cy="24" r="3" fill="#fffcf5" />
+          <path d="M66 47 Q78 42 90 47 T114 47" stroke="#1f4d3a" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+        </svg>
+      </div>
+      <p class="hero-kicker">Advento da Faina · 2026</p>
+      <h1 class="hero-title">As nossas prendas</h1>
+      <p class="hero-lead">
+        Uma portinha por cada prenda, do primeiro dia de dezembro até ao Natal.
+        Toquem num número para ver a prenda desse dia e quem a fez.
+      </p>
+      <div class="hero-actions">
+        <button id="toggle-all-btn" class="btn-pill btn-pine" type="button">Abrir todas as portinhas</button>
+        <button class="btn-pill btn-snow" type="button" data-voltar><span aria-hidden="true">←</span> Voltar à página inicial</button>
+      </div>
+    </section>
+
+    <section class="pine-alcove advento-casa com-neve" aria-label="Calendário de Advento">
+      <span class="neve-pousada" aria-hidden="true"></span>
+      <div id="advento-grid" class="advento-grid"></div>
+    </section>
+
+    <footer class="site-footer advento-footer">
+      <p class="footer-wish">Um curso, uma família, Informática</p>
+      <p class="footer-sub">Feito em conjunto pelos vossos Aluviões de EI · Universidade de Aveiro</p>
+      <button class="btn-text-red" type="button" data-voltar>← Voltar à página inicial</button>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       CARTÃO COM OS DETALHES DE CADA PRENDA
+       ========================================================================= -->
+  <div id="prenda-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="prenda-nome" hidden>
+    <div class="modal-backdrop" data-fechar></div>
+    <div class="modal-sheet prenda-sheet">
+      <button id="prenda-fechar" class="modal-close" type="button" aria-label="Fechar" data-fechar>×</button>
+
+      <div class="prenda-topo">
+        <span class="prenda-selo" aria-hidden="true"><span id="prenda-selo-num"></span></span>
+        <span id="prenda-data" class="section-eyebrow"></span>
+      </div>
+      <h2 id="prenda-nome" class="modal-title prenda-nome"></h2>
+      <p id="prenda-descricao" class="prenda-descricao"></p>
+
+      <div id="prenda-autores-bloco" class="prenda-autores-bloco">
+        <span class="prenda-autores-label">Feito por</span>
+        <ul id="prenda-autores" class="prenda-autores"></ul>
+      </div>
+
+      <div id="prenda-links" class="prenda-links">
+        <a id="prenda-github" class="btn-pill btn-small btn-pine" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
+          Ver no GitHub
+        </a>
+      </div>
+
+      <nav class="prenda-nav" aria-label="Outras prendas">
+        <button id="prenda-anterior" class="btn-text-red" type="button">‹ Dia anterior</button>
+        <button id="prenda-seguinte" class="btn-text-red" type="button">Dia seguinte ›</button>
+      </nav>
+    </div>
+  </div>
 
   <!-- =========================================================================
        MODAL 1: ADICIONAR FOTO AO MURAL (PRÉ-VISUALIZAÇÃO + CÓDIGO GITHUB)
@@ -619,6 +754,56 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- =========================================================================
+       MOLICEIRO — navega da esquerda para a direita à medida que se desce na página
+       ========================================================================= -->
+  <div class="ria" aria-hidden="true">
+    <div id="moliceiro" class="moliceiro">
+      <svg viewBox="0 0 120 66" fill="none">
+        <defs>
+          <clipPath id="casco"><path d="M12 36C13 52 22 62 38 62H82C99 62 110 49 111 28C111 20 107 14 100 13C104 21 102 32 95 39C90 44 85 45 78 45H38C28 45 23 42 21 34C18 31 12 31 12 36Z" /></clipPath>
+          <radialGradient id="brilho-lanterna"><stop offset="0" stop-color="#ff5a4d" stop-opacity=".85" /><stop offset=".4" stop-color="#e5322f" stop-opacity=".38" /><stop offset="1" stop-color="#e5322f" stop-opacity="0" /></radialGradient>
+        </defs>
+        <path d="M53 46V6" stroke="#8f621b" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M55 10C67 11 78 20 81 38L55 41Z" fill="#153528" stroke="#ebca82" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M62 23l1.8 4 4.2.4-3.2 2.8 1 4.2-3.8-2.2-3.7 2.2.9-4.2-3.2-2.8 4.3-.4z" fill="#ebca82" />
+        <!-- Gabão vazio, de pé dentro do barco (o casco, desenhado a seguir, tapa-lhe a bainha) -->
+        <g class="moliceiro-gabao" stroke="#cdbb93" stroke-width=".7" stroke-linejoin="round">
+          <path d="M40 27C34 28 31 35 28.5 50H51.5C49 35 46 28 40 27Z" fill="#151418" />
+          <path d="M40 38V50" stroke-opacity=".5" />
+          <path d="M40 27.5C34.5 28 31.4 32 30.6 39Q35.5 41.6 40 40.3Q44.5 41.6 49.4 39C48.6 32 45.5 28 40 27.5Z" fill="#26242b" />
+          <path d="M40 19.6C35.7 19.6 33.9 23.4 34.4 28C36.3 30.9 43.7 30.9 45.6 28C46.1 23.4 44.3 19.6 40 19.6Z" fill="#26242b" />
+          <ellipse cx="40" cy="25.5" rx="3.3" ry="3.9" fill="#050506" stroke-opacity=".55" />
+          <circle cx="40" cy="31.3" r="1" fill="#ebca82" stroke="none" />
+        </g>
+        <g clip-path="url(#casco)">
+          <path d="M0 0H120V66H0Z" fill="#7a4a26" />
+          <path d="M0 55.5Q60 58 120 52V66H0Z" fill="#5a3419" />
+          <path d="M8 34C14 50 24 51 38 51H80C98 51 106 36 105 10" stroke="#ebca82" stroke-width="2.6" />
+        </g>
+        <path d="M12 36C13 52 22 62 38 62H82C99 62 110 49 111 28C111 20 107 14 100 13C104 21 102 32 95 39C90 44 85 45 78 45H38C28 45 23 42 21 34C18 31 12 31 12 36Z" stroke="#b98752" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M53 6Q82 20 101 13M53 6Q36 25 17 32" stroke="#a98a55" stroke-width=".9" />
+        <g class="moliceiro-luzes">
+          <circle cx="65" cy="11.5" r="2.2" fill="#c42e3c" />
+          <circle cx="78" cy="15" r="2.2" fill="#f4cb6e" />
+          <circle cx="91" cy="15.5" r="2.2" fill="#2d8a61" />
+          <circle cx="44" cy="16" r="2.2" fill="#2d8a61" />
+          <circle cx="31.5" cy="25.3" r="2.2" fill="#f4cb6e" />
+          <circle cx="24" cy="29.5" r="2.2" fill="#c42e3c" />
+        </g>
+        <g class="moliceiro-lanterna">
+          <circle cx="97" cy="25" r="15" fill="url(#brilho-lanterna)" />
+          <path d="M100 13L97 18" stroke="#3a2413" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M94.2 19.5L97 17.5L99.8 19.5ZM94.2 29.5H99.8V31H94.2Z" fill="#3a2413" stroke="#ebca82" stroke-width=".5" />
+          <rect x="94.6" y="19.6" width="4.8" height="9.8" rx="1" fill="#ff3b33" stroke="#ebca82" stroke-width=".6" />
+          <ellipse cx="97" cy="25" rx="1.1" ry="2.4" fill="#ffe0b0" />
+        </g>
+        <path d="M53 0l1.5 3.7 3.8.8-3 2.3.6 3.7L53 8.5l-2.9 2 .6-3.7-3-2.3 3.8-.8z" fill="#ebca82" stroke="#8f621b" stroke-width=".7" />
+      </svg>
+    </div>
+    <div class="ria-agua"></div>
   </div>
 
   <!-- =========================================================================

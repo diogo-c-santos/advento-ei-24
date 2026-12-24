@@ -44,6 +44,20 @@ const STORAGE_FOTOS_KEY = 'faina_cf_fotos_locais_v1';
 const STORAGE_NOTES_KEY = 'faina_cf_dedicatorias_locais_v1';
 const INTERVALO_SLIDESHOW_MS = 5500;
 
+// As ferramentas de contribuição (Adicionar Foto) só aparecem em index.html?editar
+const MODO_EDITAR = new URLSearchParams(window.location.search).has('editar');
+
+// Autocolantes das fotografias (com o canto onde ficam) e das mensagens
+const AUTOCOLANTES_FOTOS = [
+  ['gorro', 'canto-topo-esquerdo'],
+  ['coracao', 'canto-baixo-esquerdo'],
+  ['azevinho', 'canto-topo-direito'],
+  ['bolacha', 'canto-baixo-esquerdo'],
+  ['estrela', 'canto-topo-direito'],
+  ['sino', 'canto-baixo-esquerdo'],
+];
+const AUTOCOLANTES_NOTAS = ['bolacha', 'luva', 'estrela', 'presente', 'sino', 'coracao', 'azevinho', 'gorro'];
+
 const CATEGORY_LABELS = {
   todas: 'Todas',
   faina: 'Faina',
@@ -51,6 +65,20 @@ const CATEGORY_LABELS = {
   patroes: 'Com os Patrões',
   outros: 'Outros',
 };
+
+function criarAutocolante(nome, canto = '') {
+  const img = document.createElement('img');
+  img.className = `autocolante ${canto}`.trim();
+  img.src = `enfeites/autocolante-${nome}.svg`;
+  img.alt = '';
+  img.draggable = false;
+  return img;
+}
+
+// "por Aluviões" em todas as fotos não diz nada: o autor só aparece quando é um nome
+function nomeDoAutor(foto) {
+  return foto.autor && foto.autor !== 'Aluviões' ? `por ${foto.autor}` : '';
+}
 
 function readLocalList(key) {
   try {
@@ -127,20 +155,27 @@ document.addEventListener('DOMContentLoaded', () => {
   initFairyLights(snowEngine);
   initGiftScreen(snowEngine, musicCtrl, prefersReducedMotion);
   initLetterCard(snowEngine);
+  if (window.initPrendas) window.initPrendas(snowEngine);
   initModals();
   initGalleryAndUpload(snowEngine);
   initDedicatorias(snowEngine);
   initFinalSurprise(snowEngine);
   initRevealAnimations();
   initAmbientClickSparkles(snowEngine);
+  initMoliceiro(prefersReducedMotion);
+  initVila();
+  initLeitorPequenino();
 });
 
 /* ============================================================================
    1. MOTOR DE NEVE PEROLADA, CONFETIS E FAÍSCAS
    ============================================================================ */
 function initSnowAndParticles(prefersReducedMotion) {
-  const canvas = document.getElementById('snow-canvas');
+  const canvas = document.getElementById('snow-canvas'); // neve, por trás dos cartões
   const ctx = canvas.getContext('2d');
+  const canvasFrente = document.getElementById('faiscas-canvas'); // confetis e faíscas, por cima
+  const ctxFrente = canvasFrente.getContext('2d');
+  let frenteLimpa = true;
   const extraSnowBtn = document.getElementById('extra-snow-btn');
 
   let width = window.innerWidth;
@@ -156,11 +191,13 @@ function initSnowAndParticles(prefersReducedMotion) {
     width = window.innerWidth;
     height = window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    [canvas, canvasFrente].forEach((c) => {
+      c.width = Math.round(width * dpr);
+      c.height = Math.round(height * dpr);
+      c.style.width = `${width}px`;
+      c.style.height = `${height}px`;
+      c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
   }
 
   function createFlake(randomY = true) {
@@ -193,7 +230,27 @@ function initSnowAndParticles(prefersReducedMotion) {
     if (flakes.length > target) flakes.length = target;
   }
 
-  function drawStar(cx, cy, outerR) {
+  // Floco rendilhado: desenha-se uma vez e depois carimba-se, para não pesar
+  const floco = document.createElement('canvas');
+  floco.width = 64;
+  floco.height = 64;
+  const ctxFloco = floco.getContext('2d');
+  ctxFloco.translate(32, 32);
+  ctxFloco.strokeStyle = 'rgba(166, 128, 70, 0.74)';
+  ctxFloco.lineWidth = 3.4;
+  ctxFloco.lineCap = 'round';
+  ctxFloco.beginPath();
+  for (let i = 0; i < 6; i++) {
+    ctxFloco.rotate(Math.PI / 3);
+    ctxFloco.moveTo(0, 0);
+    ctxFloco.lineTo(0, -28);
+    ctxFloco.moveTo(-8, -23);
+    ctxFloco.lineTo(0, -15);
+    ctxFloco.lineTo(8, -23);
+  }
+  ctxFloco.stroke();
+
+  function drawStar(ctx, cx, cy, outerR) {
     const innerR = outerR * 0.42;
     ctx.beginPath();
     for (let i = 0; i < 8; i++) {
@@ -299,19 +356,27 @@ function initSnowAndParticles(prefersReducedMotion) {
       ctx.globalAlpha = f.opacity;
       if (f.gold) {
         ctx.fillStyle = f.star ? 'rgba(182, 126, 32, 0.82)' : 'rgba(198, 145, 53, 0.72)';
-        if (f.star) drawStar(f.x, f.y, f.r * 1.4);
+        if (f.star) drawStar(ctx, f.x, f.y, f.r * 1.4);
         else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.9, 0, Math.PI * 2); ctx.fill(); }
+      } else if (f.r > 3.2) {
+        const lado = f.r * 3.6;
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.driftPhase * 0.35);
+        ctx.drawImage(floco, -lado / 2, -lado / 2, lado, lado);
       } else {
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 1.05, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.arc(f.x, f.y, f.r * 0.85, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
         ctx.fill();
-        ctx.lineWidth = 1.05;
-        ctx.strokeStyle = 'rgba(150, 112, 52, 0.48)';
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = 'rgba(166, 128, 70, 0.36)';
         ctx.stroke();
       }
       ctx.restore();
     }
+
+    if (!frenteLimpa) ctxFrente.clearRect(0, 0, width, height);
+    frenteLimpa = particles.length === 0;
 
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
@@ -323,21 +388,21 @@ function initSnowAndParticles(prefersReducedMotion) {
       p.life -= p.decay;
       if (p.life <= 0) { particles.splice(i, 1); continue; }
 
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.color;
+      ctxFrente.save();
+      ctxFrente.globalAlpha = Math.max(0, p.life);
+      ctxFrente.fillStyle = p.color;
       if (p.shape === 'rect') {
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rotation);
-        ctx.fillRect(-p.size, -p.size * 0.52, p.size * 2, p.size * 1.04);
+        ctxFrente.translate(p.x, p.y);
+        ctxFrente.rotate(p.rotation);
+        ctxFrente.fillRect(-p.size, -p.size * 0.52, p.size * 2, p.size * 1.04);
       } else if (p.shape === 'star') {
-        drawStar(p.x, p.y, p.size * 1.25);
+        drawStar(ctxFrente, p.x, p.y, p.size * 1.25);
       } else {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctxFrente.beginPath();
+        ctxFrente.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctxFrente.fill();
       }
-      ctx.restore();
+      ctxFrente.restore();
     }
 
     pointer.vx *= 0.85;
@@ -816,15 +881,22 @@ function initGalleryAndUpload(snowEngine) {
     caption.className = 'polaroid-caption';
     caption.textContent = foto.legenda;
 
-    const meta = document.createElement('p');
-    meta.className = 'polaroid-meta-line';
-    if (foto.autor) {
-      meta.innerHTML = `<span class="polaroid-author">por ${foto.autor}</span>`;
-    }
+    const moldura = document.createElement('div');
+    moldura.className = 'polaroid-moldura';
+    moldura.appendChild(photoWrap);
+    if (!foto._localId) moldura.appendChild(criarAutocolante(...AUTOCOLANTES_FOTOS[idx % AUTOCOLANTES_FOTOS.length]));
 
-    figure.appendChild(photoWrap);
+    figure.appendChild(moldura);
     figure.appendChild(caption);
-    if (foto.autor) figure.appendChild(meta);
+    if (nomeDoAutor(foto)) {
+      const meta = document.createElement('p');
+      meta.className = 'polaroid-meta-line';
+      const autor = document.createElement('span');
+      autor.className = 'polaroid-author';
+      autor.textContent = nomeDoAutor(foto);
+      meta.appendChild(autor);
+      figure.appendChild(meta);
+    }
 
     let downX = 0;
     figure.addEventListener('pointerdown', (e) => { downX = e.clientX; });
@@ -875,7 +947,7 @@ function initGalleryAndUpload(snowEngine) {
     } else {
       list.forEach((foto, idx) => wallView.appendChild(createPolaroidElement(foto, idx)));
     }
-    wallView.appendChild(createAddPhotoCard());
+    if (MODO_EDITAR) wallView.appendChild(createAddPhotoCard());
 
     // 2. Carrossel + Miniaturas
     track.innerHTML = '';
@@ -1000,7 +1072,7 @@ function initGalleryAndUpload(snowEngine) {
     lightboxImg.alt = foto.legenda;
     lightboxCaption.textContent = foto.legenda;
     lightboxDate.textContent = '';
-    lightboxAuthor.textContent = foto.autor ? `por ${foto.autor}` : '';
+    lightboxAuthor.textContent = nomeDoAutor(foto);
     lightboxCounter.textContent = `${currentIndex + 1} / ${list.length}`;
   }
 
@@ -1041,6 +1113,7 @@ function initGalleryAndUpload(snowEngine) {
     openModalFn('add-photo-modal');
   }
 
+  openAddPhotoBtn.hidden = !MODO_EDITAR;
   openAddPhotoBtn.addEventListener('click', () => openAddPhotoModal(activeCategory !== 'todas' ? activeCategory : 'faina'));
 
   // Redimensionar suavemente fotos grandes antes de guardar em localStorage
@@ -1181,10 +1254,13 @@ function initDedicatorias(snowEngine) {
 
       const top = document.createElement('div');
       top.className = 'note-top';
-      const tag = document.createElement('span');
-      tag.className = 'note-tag';
-      tag.textContent = note.etiqueta || 'Para a CF';
-      top.appendChild(tag);
+      // A etiqueta só aparece quando diz algo diferente do habitual
+      if (note.etiqueta && note.etiqueta !== 'Para a CF') {
+        const tag = document.createElement('span');
+        tag.className = 'note-tag';
+        tag.textContent = note.etiqueta;
+        top.appendChild(tag);
+      }
 
       if (note._localId) {
         const rem = document.createElement('button');
@@ -1222,9 +1298,10 @@ function initDedicatorias(snowEngine) {
       }
 
       card.appendChild(pin);
-      card.appendChild(top);
+      if (top.childElementCount > 0) card.appendChild(top);
       card.appendChild(msg);
       card.appendChild(footer);
+      card.appendChild(criarAutocolante(AUTOCOLANTES_NOTAS[idx % AUTOCOLANTES_NOTAS.length]));
       grid.appendChild(card);
     });
   }
@@ -1336,4 +1413,89 @@ function initAmbientClickSparkles(snowEngine) {
     }
     snowEngine.burst(e.clientX, e.clientY, 12, 'sparkle');
   });
+}
+
+/* ============================================================================
+   11. MOLICEIRO QUE ACOMPANHA A LEITURA DA PÁGINA
+   ============================================================================ */
+function initMoliceiro(prefersReducedMotion) {
+  const barco = document.getElementById('moliceiro');
+  if (!barco) return;
+  let x = 0;
+
+  function navegar() {
+    const porDescer = document.documentElement.scrollHeight - window.innerHeight;
+    const progresso = porDescer > 0 ? Math.min(1, Math.max(0, window.scrollY / porDescer)) : 0;
+    const margem = 12;
+    const destino = margem + progresso * (window.innerWidth - barco.offsetWidth - margem * 2);
+    const falta = destino - x;
+
+    if (Math.abs(falta) > 0.3) {
+      // Desliza até ao sítio certo em vez de saltar
+      x += prefersReducedMotion ? falta : falta * 0.08;
+      barco.style.transform = `translateX(${x.toFixed(1)}px)`;
+      if (Math.abs(falta) > 3) barco.classList.toggle('para-tras', falta < 0);
+    } else {
+      barco.classList.remove('para-tras');
+    }
+    requestAnimationFrame(navegar);
+  }
+
+  requestAnimationFrame(navegar);
+}
+
+/* ============================================================================
+   12. COSTA NOVA: AS JANELAS ACENDEM-SE QUANDO O MOLICEIRO CHEGA
+   ============================================================================ */
+function initVila() {
+  const vila = document.getElementById('vila-fim');
+  if (!vila) return;
+  if (!('IntersectionObserver' in window)) {
+    vila.classList.add('esta-acesa');
+    return;
+  }
+  new IntersectionObserver(
+    (entradas) => {
+      const agora = entradas[entradas.length - 1];
+      // Acendem com a rua à vista e apagam-se quando ela sai do ecrã, para repetir
+      if (agora.intersectionRatio >= 0.55) vila.classList.add('esta-acesa');
+      else if (!agora.isIntersecting) vila.classList.remove('esta-acesa', 'ja-acendeu');
+    },
+    { threshold: [0, 0.55] }
+  ).observe(vila);
+  // Com tudo aceso, a máscara que revela as luzes já não faz falta
+  vila.addEventListener('transitionend', () => {
+    if (vila.classList.contains('esta-acesa')) vila.classList.add('ja-acendeu');
+  });
+}
+
+/* ============================================================================
+   13. LEITOR DE MÚSICA PEQUENINO
+   Botão redondo que se abre ao passar o rato, com o teclado ou ao tocar.
+   ============================================================================ */
+function initLeitorPequenino() {
+  const leitor = document.getElementById('music-player');
+  let temporizador = null;
+  let comDedo = false;
+
+  function abrir() {
+    clearTimeout(temporizador);
+    leitor.classList.add('esta-aberto');
+    // No telemóvel não há "tirar o rato", por isso fecha-se sozinho
+    if (comDedo) temporizador = setTimeout(fechar, 4500);
+  }
+
+  function fechar() {
+    clearTimeout(temporizador);
+    leitor.classList.remove('esta-aberto');
+  }
+
+  leitor.addEventListener('pointerenter', (e) => { comDedo = e.pointerType !== 'mouse'; abrir(); });
+  leitor.addEventListener('pointerdown', (e) => { comDedo = e.pointerType !== 'mouse'; abrir(); });
+  leitor.addEventListener('pointerleave', () => { if (!comDedo) fechar(); });
+  leitor.addEventListener('input', abrir);
+  leitor.addEventListener('focusin', (e) => {
+    if (e.target.matches(':focus-visible')) { comDedo = false; abrir(); }
+  });
+  leitor.addEventListener('focusout', (e) => { if (!comDedo && !leitor.contains(e.relatedTarget) && !leitor.matches(':hover')) fechar(); });
 }

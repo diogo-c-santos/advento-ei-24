@@ -104,7 +104,7 @@ textarea {
 }
 
 .fairy-lights-wrap {
-  position: fixed;
+  position: absolute; /* presas ao topo da página: não acompanham o scroll */
   top: 0;
   left: 0;
   right: 0;
@@ -112,6 +112,9 @@ textarea {
   z-index: 60;
   pointer-events: none;
 }
+
+/* No ecrã inicial (envelope fechado) ficam sempre à vista */
+body.is-locked .fairy-lights-wrap { position: fixed; }
 
 .fairy-wire {
   position: absolute;
@@ -628,7 +631,7 @@ textarea {
   z-index: 10;
   max-width: 1140px;
   margin: 0 auto;
-  padding: 96px 22px 118px;
+  padding: 96px 22px 150px;
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2113,7 +2116,7 @@ textarea {
 .music-player {
   position: fixed;
   right: 18px;
-  bottom: 18px;
+  bottom: 66px;
   z-index: 65;
   display: flex;
   align-items: center;
@@ -2278,6 +2281,68 @@ textarea {
 .lightbox-next { right: 20px; }
 
 /* ============================================================================
+   MOLICEIRO NO FUNDO DO ECRÃ
+   ============================================================================ */
+.ria {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.moliceiro {
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  width: 88px;
+  will-change: transform;
+}
+
+.moliceiro svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: 50% 90%;
+  animation: moliceiroBalanco 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 3px 5px rgba(42, 29, 22, 0.2));
+}
+
+/* Ao subir na página, o barco vira-se para a esquerda */
+.moliceiro.para-tras svg { scale: -1 1; }
+
+.moliceiro-luzes circle { animation: bulbTwinkle 2.6s ease-in-out infinite; }
+.moliceiro-luzes circle:nth-child(2n) { animation-delay: 0.9s; }
+.moliceiro-lanterna > circle { animation: lanternaBrilho 2.8s ease-in-out infinite; }
+
+@keyframes lanternaBrilho {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes moliceiroBalanco {
+  0%, 100% { transform: rotate(-1.8deg) translateY(0); }
+  50% { transform: rotate(1.8deg) translateY(1.5px); }
+}
+
+.ria-agua {
+  position: absolute;
+  left: 0;
+  right: -80px;
+  bottom: 0;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14'%3E%3Cpath d='M0 5Q20 -1 40 5T80 5V14H0Z' fill='%232e674f' fill-opacity='.1'/%3E%3Cpath d='M0 9Q20 4 40 9T80 9V14H0Z' fill='%231f4d3a' fill-opacity='.12'/%3E%3C/svg%3E") repeat-x;
+  animation: riaCorrente 7s linear infinite;
+}
+
+@keyframes riaCorrente {
+  to { transform: translateX(-80px); }
+}
+
+/* ============================================================================
    RESPONSIVIDADE
    ============================================================================ */
 @media (max-width: 640px) {
@@ -2290,7 +2355,9 @@ textarea {
   .envelope-wrap { width: 256px; height: 170px; }
   .envelope-flap { height: 98px; }
   .gift-tag { right: -12px; top: 96px; width: 96px; }
-  .main-content { padding: 84px 14px 112px; }
+  .main-content { padding: 84px 14px 136px; }
+  .ria { height: 46px; }
+  .moliceiro { width: 66px; }
   .section { padding: 44px 0; }
   .postcard-inner { padding: 74px 16px 22px; }
   .postcard-stamp-group { top: 12px; right: 12px; }
@@ -2306,7 +2373,7 @@ textarea {
   .carousel-arrow-next { right: 2px; }
   .carousel-hint { display: none; }
   .polaroid-zoom-hint { opacity: 0.94; transform: none; }
-  .music-player { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; padding: 8px 12px 8px 8px; gap: 8px; }
+  .music-player { left: 12px; right: 12px; bottom: 50px; justify-content: space-between; padding: 8px 12px 8px 8px; gap: 8px; }
   .music-info { min-width: 0; flex: 1; }
   .music-volume-slider { width: 58px; }
   .lightbox { padding: 14px; }
