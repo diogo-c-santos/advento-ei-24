@@ -77,6 +77,20 @@ window.FAINA_DEDICATORIAS = [
       'Muito obrigado à CF toda por ter tornado este semestre um pouco mais leve e ter-me proporcionado momentos tão divertidos e importantes junto das pessoas que mais gosto.\nUm especial agradecimento ao Mestre Roldão por me ajudar a reentrar na faina e ao meu querido patrão Mestre Machado por me ter aceite como pedaço nesta jornada.',
     pin: 'red',
   },
+  {
+    nome: 'Aluvião Anónimo',
+    etiqueta: 'Para a CF',
+    mensagem:
+      'Desejo um feliz natal para todos os membros da CF que tanto fizeram por nós e pela nossa experiência na faina. Amamos a nossa CF🫶🏻',
+    pin: 'gold',
+  },
+  {
+    nome: 'Aluvião Alexandra Vieira Peixoto',
+    etiqueta: 'Para a CF',
+    mensagem:
+      'Desejo um Santo e feliz Natal para todos vocês!!! 💕\nAgradeço-vos o vosso acolhimento e a inclusão que tiveram comigo quando vos contactei e ao logo das diversas fainas. Espero que tenhamos muitos mais momentos incríveis juntos. 😘',
+    pin: 'pine',
+  },
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
     nome: 'O teu nome',
