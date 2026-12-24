@@ -112,6 +112,12 @@ window.FAINA_DEDICATORIAS = [
       'Feliz Natal, Comissão de Faina! Obrigada por tudo neste semestre e até ao próximo! 🎄',
     pin: 'pine',
   },
+  {
+    nome: 'Aluvião Valério',
+    etiqueta: 'Para a CF',
+    mensagem: 'Um feliz Natal e um próspero Ano novo à melhor CF que existe!',
+    pin: 'gold',
+  },
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
     nome: 'O teu nome',
