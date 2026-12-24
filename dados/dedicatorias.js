@@ -64,7 +64,12 @@ window.FAINA_DEDICATORIAS = [
       'Boas festas Excelentíssima Comissão de Faina! 🎄\nDesejo um excelente Natal e um ótimo Ano Novo a toda a CF, com muita saúde, descanso merecido e um bom estudo. Quero também deixar um agradecimento especial pela vossa compreensão e apoio nos momentos em que precisei.\nObrigado por toda a dedicação e por nos mostrarem o que é o espírito de EI e fazerem com que o sintamos. Boas Festas!',
     pin: 'pine',
   },
-
+  {
+    nome: 'Aluvião Diogo Carrola',
+    etiqueta: 'Para a CF',
+    mensagem: 'Um grande agradecimento para a ainda maior e MUI NOBRE CF por tudo o que nos ensinaram até agora!\nBoas festas a todos e que não chova em mais nenhuma quarta 🙏🙏🙏\nAté para o ano!!',
+    pin: 'gold', // 'red', 'gold' ou 'pine'
+  },
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
     nome: 'O teu nome',
