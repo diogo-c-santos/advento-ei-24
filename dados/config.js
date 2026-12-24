@@ -66,6 +66,6 @@ window.FAINA_CONFIG = {
     subtitulo: 'A última prenda do Dia 24',
     nota: 'Para as noites em que vos apetece tudo menos dormir... feito com muito carinho pelos vossos aluviões! Sobrevivam até às 6h da manhã — boa sorte!',
     textoBotao: 'Transferir o Jogo',
-    linkTransferencia: '[COLAR_AQUI_O_LINK_DE_TRANSFERENCIA]',
+    linkTransferencia: 'https://github.com/diogo-c-santos/advento-ei-24/releases/download/v1.0/FNAF-Edicao-Especial-CF.zip',
   },
 };
