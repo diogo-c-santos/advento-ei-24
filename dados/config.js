@@ -49,6 +49,10 @@ window.FAINA_CONFIG = {
     'Amamos a Faina',
     'Feito com carinho pelos aluviões',
     'Família',
+    'O Tux é o GOAT',
+    'Quando é que há faina outra vez',
+    'Um curso, uma família, Informática.',
+    'A Faina é linda',
   ],
 
   /* --------------------------------------------------------------------------
