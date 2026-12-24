@@ -56,15 +56,14 @@ window.FAINA_CONFIG = {
   ],
 
   /* --------------------------------------------------------------------------
-     A SURPRESA FINAL — JOGO MODIFICADO DE FIVE NIGHTS AT FREDDY'S
-     ATENÇÃO: SUBSTITUI '[COLAR_AQUI_O_LINK_DE_TRANSFERENCIA]' PELO LINK REAL!
+     A SURPRESA FINAL — FIVE NIGHTS AT DETI (FNAD)
      -------------------------------------------------------------------------- */
   surpresaFinal: {
     badge: 'Edição Especial · Natal',
-    titulo: "Five Nights at Freddy's — Edição Especial",
+    titulo: 'Five Nights at DETI',
     subtitulo: 'A última prenda do Dia 24',
     nota: 'Para as noites em que vos apetece tudo menos dormir... feito com muito carinho pelos vossos aluviões! Sobrevivam até às 6h da manhã — boa sorte!',
-    textoBotao: 'Transferir o Jogo',
-    linkTransferencia: 'https://github.com/diogo-c-santos/advento-ei-24/releases/download/v1.0/FNAF-Edicao-Especial-CF.zip',
+    textoBotao: 'Transferir Five Nights at DETI',
+    linkTransferencia: 'https://github.com/diogo-c-santos/advento-ei-24/releases/download/v2.0/Five-Nights-at-DETI.zip',
   },
 };
