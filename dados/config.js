@@ -63,7 +63,9 @@ window.FAINA_CONFIG = {
     titulo: 'Five Nights at DETI',
     subtitulo: 'A última prenda do Dia 24',
     nota: 'Para as noites em que vos apetece tudo menos dormir... feito com muito carinho pelos vossos aluviões! Sobrevivam até às 6h da manhã — boa sorte!',
-    textoBotao: 'Transferir Five Nights at DETI',
-    linkTransferencia: 'https://github.com/diogo-c-santos/advento-ei-24/releases/download/v2.0/Five-Nights-at-DETI.zip',
+    textoBotao: 'Transferir para Windows',
+    linkTransferencia: 'https://github.com/diogo-c-santos/advento-ei-24/releases/download/v2.1/Five-Nights-at-DETI-Windows.zip',
+    textoBotaoMac: 'Transferir para macOS',
+    linkTransferenciaMac: 'https://github.com/diogo-c-santos/advento-ei-24/releases/download/v2.1/Five-Nights-at-DETI-macOS.zip',
   },
 };

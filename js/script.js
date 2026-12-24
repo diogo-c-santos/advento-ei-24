@@ -1378,8 +1378,16 @@ function initFinalSurprise(snowEngine) {
   document.getElementById('download-game-label').textContent = cfg.textoBotao;
 
   const downloadBtn = document.getElementById('download-game-btn');
+  const downloadMacBtn = document.getElementById('download-game-mac-btn');
+  const downloadMacLabel = document.getElementById('download-game-mac-label');
   const helperNote = document.getElementById('download-helper-note');
   downloadBtn.setAttribute('href', cfg.linkTransferencia);
+
+  if (downloadMacBtn && cfg.linkTransferenciaMac) {
+    downloadMacBtn.setAttribute('href', cfg.linkTransferenciaMac);
+    if (downloadMacLabel && cfg.textoBotaoMac) downloadMacLabel.textContent = cfg.textoBotaoMac;
+    downloadMacBtn.hidden = false;
+  }
 
   revealBtn.addEventListener('click', () => {
     const rect = revealBtn.getBoundingClientRect();

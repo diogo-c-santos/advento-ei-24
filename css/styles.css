@@ -1816,7 +1816,20 @@ body.is-locked .fairy-lights-wrap { position: fixed; }
   transition: transform 0.28s ease;
 }
 
-.btn-download-game { font-size: 1.08rem; padding: 18px 40px; }
+.download-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn-download-game { font-size: 1.02rem; padding: 16px 32px; }
+.btn-download-mac {
+  color: #fffaf0;
+  background: linear-gradient(135deg, #275842 0%, #193c2d 62%, #112a1f 100%);
+  border-color: rgba(235, 202, 130, 0.72);
+}
+.btn-download-mac[hidden] { display: none; }
 .btn-reveal-surprise:hover,
 .btn-download-game:hover { transform: translateY(-3px) scale(1.03); }
 
