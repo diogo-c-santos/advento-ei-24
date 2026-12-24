@@ -70,6 +70,13 @@ window.FAINA_DEDICATORIAS = [
     mensagem: 'Um grande agradecimento para a ainda maior e MUI NOBRE CF por tudo o que nos ensinaram até agora!\nBoas festas a todos e que não chova em mais nenhuma quarta 🙏🙏🙏\nAté para o ano!!',
     pin: 'gold', // 'red', 'gold' ou 'pine'
   },
+  {
+    nome: 'Aluvião Nuno Gomes',
+    etiqueta: 'Para a CF',
+    mensagem:
+      'Muito obrigado à CF toda por ter tornado este semestre um pouco mais leve e ter-me proporcionado momentos tão divertidos e importantes junto das pessoas que mais gosto.\nUm especial agradecimento ao Mestre Roldão por me ajudar a reentrar na faina e ao meu querido patrão Mestre Machado por me ter aceite como pedaço nesta jornada.',
+    pin: 'red',
+  },
   /* Exemplo para copiar e colar quando quiserem adicionar mais dedicatórias:
   {
     nome: 'O teu nome',
