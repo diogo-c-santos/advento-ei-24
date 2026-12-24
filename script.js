@@ -566,6 +566,7 @@ function playMagicChime() {
    ============================================================================ */
 function initFairyLights(snowEngine) {
   const container = document.getElementById('fairy-lights');
+  const wirePath = document.querySelector('.fairy-wire path');
   const wordsLayer = document.getElementById('floating-words');
   const words = CONFIG.palavrasLuzinhas || DEFAULT_CONFIG.palavrasLuzinhas;
 
@@ -575,17 +576,31 @@ function initFairyLights(snowEngine) {
     { color: '#2d8a61', glow: 'rgba(45, 138, 97, 0.5)' },
     { color: '#fbe6b2', glow: 'rgba(210, 165, 76, 0.55)' },
   ];
-  const drops = [14, 26, 22, 14, 22, 26, 16, 24, 28, 16, 22, 15];
+
+  // Calcular a posição (x, y) exata sobre o fio SVG para nunca desalinhar
+  const totalBulbs = 12;
+  const totalLen = wirePath && typeof wirePath.getTotalLength === 'function' ? wirePath.getTotalLength() : 0;
   let idxWord = 0;
 
-  drops.forEach((drop, idx) => {
+  for (let idx = 0; idx < totalBulbs; idx++) {
     const c = colors[idx % colors.length];
+    const t = 0.045 + (idx / (totalBulbs - 1)) * 0.91;
+    let xPct = t * 100;
+    let yPx = 22;
+
+    if (totalLen > 0) {
+      const pt = wirePath.getPointAtLength(t * totalLen);
+      xPct = (pt.x / 1200) * 100;
+      yPx = pt.y - 2; // encaixa a tampa da lâmpada diretamente no fio
+    }
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'bulb-btn';
     btn.style.setProperty('--bulb-color', c.color);
     btn.style.setProperty('--bulb-glow', c.glow);
-    btn.style.setProperty('--bulb-drop', `${drop}px`);
+    btn.style.setProperty('--bulb-x', `${xPct.toFixed(3)}%`);
+    btn.style.setProperty('--bulb-y', `${yPx.toFixed(2)}px`);
     btn.style.setProperty('--twinkle-dur', `${2.4 + (idx % 4) * 0.55}s`);
     btn.style.setProperty('--twinkle-delay', `${idx * 0.23}s`);
     btn.setAttribute('aria-label', `Tocar na luzinha de Natal ${idx + 1}`);
@@ -614,7 +629,7 @@ function initFairyLights(snowEngine) {
     });
 
     container.appendChild(btn);
-  });
+  }
 }
 
 /* ============================================================================

@@ -128,20 +128,19 @@ body.is-locked .fairy-lights-wrap { position: fixed; }
   position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-start;
-  padding: 0 18px;
 }
 
 .bulb-btn {
   --bulb-color: #f4cb6e;
   --bulb-glow: rgba(198, 145, 53, 0.55);
+  position: absolute;
+  top: var(--bulb-y, 20px);
+  left: var(--bulb-x, 50%);
+  transform: translateX(-50%);
   pointer-events: auto;
   background: none;
   border: none;
-  padding: 6px;
-  margin-top: var(--bulb-drop, 12px);
+  padding: 0 6px 6px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -172,7 +171,7 @@ body.is-locked .fairy-lights-wrap { position: fixed; }
 
 .bulb-btn:hover,
 .bulb-btn:focus-visible {
-  transform: scale(1.18) rotate(-5deg);
+  transform: translateX(-50%) scale(1.18) rotate(-5deg);
 }
 
 .bulb-btn.is-popping .bulb-glass {
