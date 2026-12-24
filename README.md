@@ -1,36 +1,28 @@
-# Prenda de Natal para a CF — Aluviões de EI (Aveiro)
+# Dia 24 — Para a nossa querida CF 🎄
 
-Site estático (HTML, CSS e JS puro) feito em conjunto pelos **Aluviões de Engenharia Informática da Universidade de Aveiro** para a nossa querida **Comissão de Faina (CF)**.
-
-**Site online:** https://diogo-c-santos.github.io/advento-ei-24/
+A última prenda do Calendário de Advento, feita em conjunto pelos **Aluviões de Engenharia Informática da Universidade de Aveiro** para a nossa **Comissão de Faina**.
 
 ---
 
-## Estrutura do Repositório
+## Como abrir a prenda
 
-```text
-.
-├── index.html          # Página principal
-├── README.md           # Este guia
-├── dados/              # Conteúdos editáveis (sem mexer no código/layout)
-│   ├── config.js       # Carta coletiva, música, palavras das luzes e link do jogo FNAF
-│   ├── dedicatorias.js # Mensagens de Natal dos Aluviões para a CF
-│   ├── fotos.js        # Lista de fotografias e legendas do mural
-│   └── prendas.js      # Calendário com todas as prendas do Advento (dias 1–24)
-├── fotos/              # Fotografias do mural
-├── css/                # Estilos (styles.css, prendas.css, enfeites.css)
-├── js/                 # Lógica (script.js, prendas.js, recado.js)
-└── assets/
-    ├── audio/          # Música de fundo (musica-natal.mp3)
-    ├── enfeites/       # Ilustrações SVG (Costa Nova, neve, autocolantes)
-    └── icons/          # Favicons e imagem de partilha (partilha.jpg)
-```
+- **Online (mais rápido — computador ou telemóvel):**
+  👉 https://diogo-c-santos.github.io/advento-ei-24/
+
+- **Localmente (a partir desta pasta):**
+  Basta abrir o ficheiro **`index.html`** no vosso navegador — tudo funciona offline (fotos, música, animações e a retrospetiva de todas as prendas).
 
 ---
 
-## Como contribuir
+## A Surpresa Final: *Five Nights at DETI*
 
-- **Adicionar foto:** coloca a imagem em `fotos/` e acrescenta um bloco em `dados/fotos.js`.
-- **Adicionar mensagem de Natal:** acrescenta um bloco em `dados/dedicatorias.js`.
-- **Editar a carta, música ou link do jogo FNAF:** edita `dados/config.js`.
-- **Editar prendas do calendário:** edita `dados/prendas.js`.
+No fundo do site encontram os botões para transferir o nosso mod de *Ultimate Custom Night*:
+- **Windows:** extrai o `.zip` e abre **`FNAD/Five Nights at DETI.exe`** *(vê o `README.txt` lá dentro!)*.
+- **macOS:** extrai o `.zip` no Mac e abre **`Five Nights at DETI.app`** *(se o macOS bloquear na 1.ª abertura, vê o `LE-ME-macOS.txt` lá dentro)*.
+
+*(Também deixámos nesta pasta o **`Trailer UCN.mp4`**.)*
+
+---
+
+Feliz Natal e um ótimo Ano Novo, CF!
+*— Os vossos Aluviões de EI*

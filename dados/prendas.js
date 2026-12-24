@@ -173,10 +173,10 @@ window.PRENDAS_REPO = 'https://github.com/CF-EI-UA/Edital_Advento';
     {
       dia: 24,
       nome: 'Para a nossa querida CF',
-      descricao: 'A última prenda, feita por todos: uma carta, um mural de fotografias, os votos dos aluviões e uma surpresa lá no fundo.',
+      descricao: 'A última prenda, feita por todos: uma carta, um mural de fotografias, momentos com cada um de vocês, os votos dos aluviões e o Five Nights at DETI lá no fundo.',
       autores: [{ nome: 'Aluviões de EI' }],
       icone: 'envelope',
-      github: 'https://github.com/diogo-c-santos/advento-ei-24',
+      github: pasta('dia-24'),
     },
   ];
 })();
